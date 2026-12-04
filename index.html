@@ -96,26 +96,76 @@ ul.clean li{padding:4px 0}
  .info-top{padding:20px}.panel-content{padding:17px}
  .footer{padding:0 16px 24px}
 }
+
+:root{--bg:#0f1b22;--panel:#142129;--line:#2a3b44;--text:#e8eef0;--muted:#9fb0b7;--teal:#7fb8a8}
+body{background:#0f1b22;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.topbar{border-bottom:1px solid #22323b;max-width:none;padding:14px max(30px,calc((100% - 1380px)/2))}
+.brand{font-size:1rem;font-weight:700;letter-spacing:0;text-transform:none;color:#e8eef0}
+.topnote{display:flex;gap:22px}.topnote a{color:#9fb0b7;text-decoration:none;font-size:.88rem}.topnote a:hover{color:#fff}
+.intro{margin:22px 0 26px}
+h1{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.01em;font-weight:700;margin:0 0 8px}
+.globe-card,.info-card{background:#142129;border-radius:10px;box-shadow:none}
+.info-top{background:#142129}
+.tabs{background:#142129;padding:0 12px;gap:2px}
+.tabs button{border-radius:0;color:#9fb0b7;padding:13px 12px;font-weight:600}
+.tabs button.active{background:transparent;color:#fff;box-shadow:inset 0 -2px #7fb8a8}
+.stat{background:#101c23;border-radius:8px}
+.callout{background:#1a2830;border-left-color:#7fb8a8;color:#cdd9dd;border-radius:0 6px 6px 0}
+.source{border-radius:8px;background:#101c23}
+.ctrl,.country-shortcuts button{border-radius:6px;background:#1a2a33;border-color:#2f434d}
+.country-shortcuts button{font-weight:600}
+.country-shortcuts button[aria-pressed=true],.ctrl[aria-pressed=true]{background:#24424a;border-color:#7fb8a8}
+.chip{border-radius:5px}
+.country-flag{display:none}
+.globe-hint{background:#0f1b22cc;border-radius:6px}
+.empty-state{min-height:520px}
+@media(max-width:600px){.topnote{display:none}}
+
+html,body{background:#fff;color:#222;font:16px/1.5 Arial,Helvetica,sans-serif}
+body{min-height:0}
+.topbar{background:#2c3e50;border:0;margin:0;max-width:none}
+.brand{color:#fff;font-size:1.2rem;font-weight:700}
+.topnote a{color:#fff;text-decoration:underline}
+h1{color:#222;font-size:2rem;font-weight:700;letter-spacing:0}
+.intro p{color:#444}
+.globe-card,.info-card{background:#f4f4f4;border:1px solid #999;border-radius:0}
+.globe-heading strong{color:#222}.globe-heading span{color:#555}
+.ctrl,.country-shortcuts button{background:#e0e0e0;color:#000;border:1px solid #888;border-radius:0;font-weight:400;font-size:.9rem}
+.ctrl:hover,.ctrl:focus-visible{background:#ccc;border-color:#555}
+.country-shortcuts button[aria-pressed=true],.ctrl[aria-pressed=true]{background:#2c3e50;color:#fff;border-color:#2c3e50}
+.globe-hint{background:#fff;color:#333;border:1px solid #999;border-radius:0}
+.info-top{background:#e8e8e8;border-bottom:1px solid #999}
+.country-title h2,.empty-state h2{color:#222}.country-title p,.empty-state p{color:#555}
+.chip{border:1px solid #888;border-radius:0;color:#333}
+.tabs{background:#ddd;border-bottom:1px solid #999;padding:6px 8px 0;gap:3px}
+.tabs button{background:#ccc;color:#222;border-radius:0;box-shadow:none;font-weight:400;padding:8px 12px;border:1px solid #999;border-bottom:0}
+.tabs button.active{background:#fff;color:#000;box-shadow:none;font-weight:700}
+.panel-content{background:#fff}
+.panel-content h3{color:#222}.panel-content p,ul.clean{color:#333}
+.stat{background:#f4f4f4;border:1px solid #999;border-radius:0}
+.stat .label,.stat .sub{color:#555}.stat .num{color:#000;font-size:1.5rem;letter-spacing:0}
+.callout{background:#fff8d6;border-left:4px solid #c9a800;color:#333;border-radius:0}
+.source{background:#f4f4f4;border:1px solid #bbb;border-radius:0}
+.source a{color:#0645ad}.source small{color:#555}
+.footer{color:#555;border-top:1px solid #ccc;padding-top:14px}.footer strong{color:#222}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">NORDIC <span>ATLAS</span> / IMMIGRATION</div>
-  <div class="topnote">Interaktivt skoleprojekt · Danmark · Sverige · Norge</div>
+  <div class="brand">Migration i Norden</div>
+  <nav class="topnote"><a href="#globus">Globus</a><a href="#om">Om tallene</a></nav>
 </header>
 <main>
  <div class="intro">
   <div>
-   <div class="kicker">Et interaktivt overblik</div>
-   <h1>Immigration i Skandinavien</h1>
-   <p>Drej globussen, vælg et land, og undersøg hvor mange der flytter ind, hvad reglerne siger, og hvordan immigration påvirker samfundet.</p>
+      <h1>Immigration i Skandinavien</h1>
+   <p>Vælg Danmark, Sverige eller Norge for at se tal for ind- og udvandring, regler for opholdstilladelse og links til de officielle kilder.</p>
   </div>
-  <div class="pill"><span class="dot"></span> Vælg et land på globussen</div>
  </div>
 
  <div class="layout">
-  <section class="globe-card" aria-label="Interaktiv globus">
-   <div class="globe-heading"><strong>Jorden · vælg Danmark, Sverige eller Norge</strong><span>3D-visning</span></div>
+  <section class="globe-card" id="globus" aria-label="Interaktiv globus">
+   <div class="globe-heading"><strong>Vælg et land</strong><span>Klik på kortet eller en knap</span></div>
    <div class="stage">
     <canvas id="globe" tabindex="0" width="900" height="900" aria-label="Drejelig globus. Klik på Danmark, Sverige eller Norge for information." role="img"></canvas>
     <div class="globe-hint">Træk for at dreje · scroll/knib for at zoome · klik på et land</div>
@@ -129,16 +179,16 @@ ul.clean li{padding:4px 0}
     <button class="ctrl" id="reset" type="button">Nulstil globus</button>
    </div>
    <div class="country-shortcuts" aria-label="Vælg land">
-    <button type="button" data-select="dk" aria-pressed="false">🇩🇰 Danmark</button>
-    <button type="button" data-select="se" aria-pressed="false">🇸🇪 Sverige</button>
-    <button type="button" data-select="no" aria-pressed="false">🇳🇴 Norge</button>
+    <button type="button" data-select="dk" aria-pressed="false">Danmark</button>
+    <button type="button" data-select="se" aria-pressed="false">Sverige</button>
+    <button type="button" data-select="no" aria-pressed="false">Norge</button>
    </div>
-   <div class="globe-caption">Du kan også vælge landene med knapperne under globussen.</div>
+   
   </section>
 
   <section class="info-card" id="infoCard" aria-live="polite">
    <div class="empty-state" id="emptyState">
-    <div class="empty-icon">🌍</div>
+    
     <h2>Vælg et land på globussen</h2>
     <p>Når du vælger Danmark, Sverige eller Norge, vises statistik, immigrationsregler, ulovligt ophold, konsekvenser og kilder her.</p>
    </div>
@@ -162,7 +212,7 @@ ul.clean li{padding:4px 0}
   </section>
  </div>
 </main>
-<footer class="footer"><strong>Globussen:</strong> Kystlinjerne, øerne og landegrænserne er tegnet ud fra GSHHS/Basemap geografiske data i mellemhøj opløsning. <strong>Bemærk:</strong> Statistikkerne måler registrerede flytninger eller registrerede myndighedsfund – de fortæller ikke alt om hver enkelt persons situation. Se altid kilderne for definitioner og opdateringer. Tal og regler er samlet til undervisningsbrug, senest kontrolleret 4. december 2026.</footer>
+<footer class="footer" id="om"><strong>Globussen:</strong> Kystlinjerne, øerne og landegrænserne er tegnet ud fra GSHHS/Basemap geografiske data i mellemhøj opløsning. <strong>Bemærk:</strong> Statistikkerne måler registrerede flytninger eller registrerede myndighedsfund – de fortæller ikke alt om hver enkelt persons situation. Se altid kilderne for definitioner og opdateringer.Tal og regler er senest kontrolleret 4. december 2026.</footer>
 
 <script>
 const data={
@@ -324,9 +374,9 @@ function proj(la,lo){const p=la*rad,l=lo*rad,cf=Math.cos(p),a=cf*Math.cos(l),b=c
 
 function draw(t){
  setView();ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,W);
- ctx.fillStyle="#cfe9f0";for(const s of STARS){ctx.globalAlpha=s[2];ctx.fillRect(s[0],s[1],s[3],s[3]);}ctx.globalAlpha=1;
+ 
  const lx=CX-R*.35,ly=CY-R*.4;
- const glow=ctx.createRadialGradient(CX,CY,R*.97,CX,CY,R*1.2);glow.addColorStop(0,"rgba(110,210,230,.42)");glow.addColorStop(.4,"rgba(70,160,200,.12)");glow.addColorStop(1,"rgba(70,160,200,0)");
+ const glow=ctx.createRadialGradient(CX,CY,R*.97,CX,CY,R*1.2);glow.addColorStop(0,"rgba(110,170,190,0)");glow.addColorStop(.4,"rgba(70,160,200,.12)");glow.addColorStop(1,"rgba(70,160,200,0)");
  ctx.fillStyle=glow;ctx.fillRect(0,0,W,W);
  ctx.save();ctx.beginPath();ctx.arc(CX,CY,R,0,7);ctx.clip();
  const oc=ctx.createRadialGradient(lx,ly,R*.05,CX,CY,R);oc.addColorStop(0,"#2a7f94");oc.addColorStop(.45,"#165a73");oc.addColorStop(.8,"#0b3650");oc.addColorStop(1,"#04182a");
